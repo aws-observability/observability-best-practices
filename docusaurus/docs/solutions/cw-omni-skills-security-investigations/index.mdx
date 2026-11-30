@@ -303,7 +303,7 @@ Create the skill in your Omni space with the values below. Each one is the sampl
 
    ## Step 2b: Confirm field names for each present source
 
-   Run EXPLAIN for each present source. Check `@data_format` in the output: `OCSF-1.5.0` means OCSF field names; anything else means raw field names.
+   Run EXPLAIN for each present source. Check `@data_format` in the output: a value that starts with `OCSF`, such as `OCSF-1.5.0`, means OCSF field names; anything else means raw field names. The OCSF field names and queries in this skill are for OCSF 1.5.0. If a source reports a different OCSF version, take the field names from the EXPLAIN output and rewrite the query to match.
 
    ```sql
    EXPLAIN (ANALYZE_FIELDS) SELECT `@record` FROM logs.default
@@ -374,7 +374,7 @@ Create the skill in your Omni space with the values below. Each one is the sampl
 
    Raw, action values ALLOW, BLOCK, COUNT: `httpRequest['clientIp']`, `httpRequest['uri']`, `httpRequest['httpMethod']`, `httpRequest['country']`, `terminatingRuleId`, `terminatingRuleType`, `action`, `webaclId`.
 
-   OCSF 1.5.0, action values Allowed or Denied: `src_endpoint['ip']`, `http_request['url']['path']`, `http_request['url']['hostname']`, `firewall_rule['uid']`, `firewall_rule['name']`, `action`, `disposition`. The URI path may read `REDACTED` if WAF logging redacts it; say so and use the rule ID instead.
+   OCSF, action values Allowed or Denied: `src_endpoint['ip']`, `http_request['url']['path']`, `http_request['url']['hostname']`, `firewall_rule['uid']`, `firewall_rule['name']`, `action`, `disposition`. The URI path may read `REDACTED` if WAF logging redacts it; say so and use the rule ID instead.
 
    Blocked IPs by rule, raw:
 

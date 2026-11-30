@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T19:03:06.011255+00:00",
+  "generated_at": "2026-11-30T20:01:51.289008+00:00",
   "schema_version": "1.0",
   "solutions": [
     {
@@ -64,6 +64,31 @@
       ]
     },
     {
+      "name": "Choosing a telemetry collection path for CloudWatch and Omni",
+      "slug": "telemetry-collection-paths",
+      "content_type": "guide",
+      "description": "Choose how to collect metrics, logs and traces for CloudWatch and Omni: the CloudWatch agent, an OpenTelemetry Collector or SDK-only, with phased setup and cutover.",
+      "workload_type": [
+        "applications",
+        "compute"
+      ],
+      "backends": [
+        "cloudwatch"
+      ],
+      "signals": [
+        "metrics",
+        "logs",
+        "traces"
+      ],
+      "status": "active",
+      "docs_link": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPGettingStarted.html",
+      "last_validated": "2026-11-19",
+      "related_events": [
+        "cloudwatch",
+        "apm"
+      ]
+    },
+    {
       "name": "re:Invent 2026 Cloud Operations Resources",
       "slug": "reinvent-2026-cloudops-resources",
       "content_type": "guide",
@@ -85,6 +110,30 @@
       "related_events": [
         "cloudwatch",
         "general"
+      ]
+    },
+    {
+      "name": "CloudWatch Omni Access Grants",
+      "slug": "cw-omni-access-grants",
+      "content_type": "guide",
+      "description": "Deep dive on CloudWatch Omni access grants at enterprise scale: evaluation, union rules, data scopes, access profiles, and grants as code.",
+      "workload_type": [
+        "security"
+      ],
+      "backends": [
+        "cloudwatch",
+        "xray"
+      ],
+      "signals": [
+        "logs",
+        "traces"
+      ],
+      "status": "active",
+      "last_validated": "2026-10-19",
+      "docs_link": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-control-access-to-your-space.html",
+      "related_events": [
+        "security",
+        "cloudwatch"
       ]
     },
     {

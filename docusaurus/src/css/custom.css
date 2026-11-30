@@ -534,3 +534,12 @@ a.omni-res-card.omni-res-todo .omni-res-card-label::after {
 html[lang='ko'] body {
   word-break: keep-all;
 }
+
+/* Wrap long prompt text in code blocks instead of scrolling horizontally.
+   Used by the use case prompt blocks in the Omni skills guide. */
+.prompt-block pre,
+.prompt-block pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

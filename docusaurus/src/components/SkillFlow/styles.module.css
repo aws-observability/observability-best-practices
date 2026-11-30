@@ -1,0 +1,125 @@
+.flow {
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  margin: 0;
+  padding-bottom: 18px;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* Connector line between the numbered markers. */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: -2px;
+  left: 21px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--ifm-color-primary),
+    var(--ifm-color-emphasis-300)
+  );
+}
+
+.marker {
+  display: flex;
+  justify-content: center;
+}
+
+.num {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card {
+  position: relative;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary-light);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  color: var(--ifm-heading-color);
+}
+
+.does {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.gets {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 10%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.getsLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+}
+
+.getsBody {
+  line-height: 1.5;
+  color: var(--ifm-color-emphasis-900);
+}
+
+@media (max-width: 600px) {
+  .step {
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+  }
+  .num {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+  .step:not(:last-child)::before {
+    top: 32px;
+    left: 16px;
+  }
+  .card {
+    padding: 14px 16px;
+  }
+}

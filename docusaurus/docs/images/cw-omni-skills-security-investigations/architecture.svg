@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 568" width="1040" height="568" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Running the security-investigation skill in CloudWatch Omni</title>
+  <desc id="d">Seven telemetry sources feed Amazon CloudWatch: CloudTrail events, Amazon Bedrock model invocation logs, VPC Flow Logs, AWS WAF logs, ALB access logs, and Amazon S3 server access logs arrive in CloudWatch Logs log groups, and agent and application traces arrive as spans through Transaction Search. CloudWatch forwards logs and traces together into the CloudWatch Dataset for the space. OpenTelemetry metrics are not forwarded: Omni queries them directly in CloudWatch with PromQL, which this skill does not use. In the Omni space, a user asks in the command center, the Omni agent loads the skill with the user's grants and data scope, and the skill runs read-only Omni SQL against logs.default, traces.default, and default.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#232F3E"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="568" fill="#ffffff"/>
+
+  <!-- Sources -->
+  <rect x="20" y="20" width="300" height="528" rx="12" fill="#F2F3F3" stroke="#545B64" stroke-width="2"/>
+  <text x="170" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#232F3E">Telemetry sources</text>
+  <rect x="40" y="66" width="260" height="48" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="170" y="87" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">AWS CloudTrail</text>
+  <text x="170" y="105" text-anchor="middle" font-size="11" fill="#545B64">management and data events</text>
+  <rect x="40" y="125" width="260" height="48" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="170" y="146" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Amazon Bedrock</text>
+  <text x="170" y="164" text-anchor="middle" font-size="11" fill="#545B64">model invocation logs</text>
+  <rect x="40" y="183" width="260" height="48" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="170" y="204" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">VPC Flow Logs</text>
+  <text x="170" y="222" text-anchor="middle" font-size="11" fill="#545B64">accept and reject records</text>
+  <rect x="40" y="242" width="260" height="48" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="170" y="263" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">AWS WAF</text>
+  <text x="170" y="281" text-anchor="middle" font-size="11" fill="#545B64">web ACL logs</text>
+  <rect x="40" y="300" width="260" height="48" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="170" y="321" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Application Load Balancer</text>
+  <text x="170" y="339" text-anchor="middle" font-size="11" fill="#545B64">access logs</text>
+  <rect x="40" y="359" width="260" height="48" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="170" y="380" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Amazon S3</text>
+  <text x="170" y="398" text-anchor="middle" font-size="11" fill="#545B64">server access logs</text>
+  <rect x="40" y="418" width="260" height="48" rx="6" fill="#EAF4FB" stroke="#0972D3"/>
+  <text x="170" y="439" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Agent and application traces</text>
+  <text x="170" y="457" text-anchor="middle" font-size="11" fill="#545B64">OpenTelemetry (gen_ai spans)</text>
+  <rect x="40" y="476" width="260" height="48" rx="6" fill="#EAF4FB" stroke="#0972D3"/>
+  <text x="170" y="497" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Agent and application metrics</text>
+  <text x="170" y="515" text-anchor="middle" font-size="11" fill="#545B64">OpenTelemetry metrics</text>
+
+  <!-- CloudWatch -->
+  <rect x="360" y="20" width="290" height="528" rx="12" fill="#F2F3F3" stroke="#545B64" stroke-width="2"/>
+  <text x="505" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#232F3E">Amazon CloudWatch</text>
+  <rect x="380" y="66" width="250" height="56" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="505" y="89" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">CloudWatch Logs</text>
+  <text x="505" y="108" text-anchor="middle" font-size="11" fill="#545B64">log groups</text>
+  <rect x="380" y="196" width="250" height="56" rx="6" fill="#ffffff" stroke="#879196"/>
+  <text x="505" y="219" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Transaction Search</text>
+  <text x="505" y="238" text-anchor="middle" font-size="11" fill="#545B64">spans</text>
+  <rect x="380" y="326" width="250" height="66" rx="6" fill="#EAF4FB" stroke="#0972D3"/>
+  <text x="505" y="349" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">CloudWatch Dataset</text>
+  <text x="505" y="368" text-anchor="middle" font-size="11" fill="#545B64">logs + traces, forwarded together</text>
+  <text x="505" y="382" text-anchor="middle" font-size="11" fill="#545B64">default, one per account and Region</text>
+  <rect x="380" y="472" width="250" height="56" rx="6" fill="#ffffff" stroke="#879196" stroke-dasharray="5 4"/>
+  <text x="505" y="495" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">CloudWatch OTel Metrics</text>
+  <text x="505" y="514" text-anchor="middle" font-size="11" fill="#545B64">queried directly, not forwarded</text>
+
+  <!-- Omni space -->
+  <rect x="730" y="20" width="290" height="528" rx="12" fill="#EAF4FB" stroke="#0972D3" stroke-width="2"/>
+  <text x="875" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#232F3E">CloudWatch Omni space</text>
+  <rect x="750" y="66" width="250" height="52" rx="6" fill="#ffffff" stroke="#0972D3"/>
+  <text x="875" y="89" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Command center</text>
+  <text x="875" y="108" text-anchor="middle" font-size="11" fill="#545B64">ask in plain language, or /skill use</text>
+  <rect x="750" y="196" width="250" height="60" rx="6" fill="#ffffff" stroke="#0972D3"/>
+  <text x="875" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Omni agent loads the skill</text>
+  <text x="875" y="240" text-anchor="middle" font-size="11" fill="#545B64">your grants and data scope apply</text>
+  <rect x="750" y="331" width="250" height="56" rx="6" fill="#ffffff" stroke="#0972D3"/>
+  <text x="875" y="354" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">Read-only Omni SQL</text>
+  <text x="875" y="373" text-anchor="middle" font-size="11" fill="#545B64">logs.default, traces.default, "default"</text>
+  <rect x="750" y="472" width="250" height="56" rx="6" fill="#ffffff" stroke="#879196" stroke-dasharray="5 4"/>
+  <text x="875" y="495" text-anchor="middle" font-size="14" font-weight="bold" fill="#232F3E">PromQL over metrics</text>
+  <text x="875" y="514" text-anchor="middle" font-size="11" fill="#545B64">not used by this skill</text>
+
+  <!-- sources bus into log groups -->
+  <path d="M 300 90 L 334 90" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 300 149 L 334 149" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 300 207 L 334 207" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 300 266 L 334 266" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 300 324 L 334 324" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 300 383 L 334 383" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 334 90 L 334 383" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <path d="M 334 94 L 378 94" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- traces to transaction search, metrics to OTel metrics -->
+  <path d="M 300 442 L 352 442 L 352 224 L 378 224" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 300 500 L 378 500" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- logs and spans forwarded together into the dataset -->
+  <path d="M 505 252 L 505 324" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 630 94 L 642 94 L 642 288 L 505 288" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+  <!-- omni flow -->
+  <path d="M 875 118 L 875 194" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 875 256 L 875 329" fill="none" stroke="#232F3E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- dataset queried by SQL, metrics queried directly -->
+  <path d="M 630 359 L 748 359" fill="none" stroke="#0972D3" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="690" y="350" text-anchor="middle" font-size="11" fill="#0972D3">queried by</text>
+  <path d="M 630 500 L 748 500" fill="none" stroke="#545B64" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+</svg>

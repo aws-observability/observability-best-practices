@@ -1,14 +1,27 @@
 # =============================================================================
 # OpenTelemetry Gateway — deployable manifest for Amazon EKS.
-# Receives OTLP from the agent tier, batches, and exports to the Amazon
-# CloudWatch native OTLP endpoint using SigV4. Self-scrapes its own telemetry
-# on :8888 and exposes a health_check on :13133.
+# Receives OTLP from the agent tier, batches, and exports metrics, traces, and
+# logs to Amazon CloudWatch via the native OTLP endpoints using SigV4.
+# Self-scrapes its own telemetry on :8888 and exposes a health_check on :13133.
 #
 # Before applying:
-#   * Create the gateway IRSA role and substitute <ACCOUNT_ID> in the
-#     ServiceAccount annotation below.
-#   * The CloudWatch native OTLP metrics endpoint is HTTP-only and requires the
-#     sigv4auth extension plus CloudWatchAgentServerPolicy on the role.
+#   * Create the gateway IRSA role and substitute both placeholders below:
+#       <ACCOUNT_ID>  — your AWS account ID (12 digits)
+#       <REGION>      — your AWS Region, e.g. ap-southeast-2
+#   * CloudWatchAgentServerPolicy on OTelGatewayRole covers metrics writes.
+#     That is all you need for a metrics-only (Part 1) deployment.
+#
+# Before sending traces (Part 2 — not required for metrics-only):
+#   * Enable CloudWatch Transaction Search in the console (Settings →
+#     Transaction Search). The OTLP traces endpoint rejects spans until it is on.
+#   * Attach the X-Ray inline policy to OTelGatewayRole (see README).
+#
+# Before sending logs (Part 2 — not required for metrics-only):
+#   * Create the destination log group and stream before first logs are exported:
+#       aws logs create-log-group --region <REGION> --log-group-name /otel/application
+#       aws logs create-log-stream --region <REGION> \
+#         --log-group-name /otel/application --log-stream-name gateway
+#   * Attach the scoped logs inline policy to OTelGatewayRole (see README).
 # =============================================================================
 apiVersion: v1
 kind: Namespace
@@ -42,8 +55,9 @@ data:
           scrape_configs:
             - job_name: 'otel-gateway-self'
               scrape_interval: 10s
+              metric_name_validation_scheme: legacy   # keep pre-0.162.0 names (no _total suffix)
               static_configs:
-                - targets: ['0.0.0.0:8888']
+                - targets: ['localhost:8888']   # pod-local only; 0.0.0.0 is a listener address, not a scrape target
 
     processors:
       batch:
@@ -54,38 +68,87 @@ data:
         check_interval: 1s
         limit_mib: 1500
         spike_limit_mib: 512
+      # Required in metrics/internal: Prometheus-scraped metrics lack a start timestamp,
+      # and the CloudWatch OTLP metrics endpoint rejects cumulative data points missing one.
+      # Converting to delta avoids the rejection. Declare the processor even with no config.
+      cumulative_to_delta: {}
 
     exporters:
-      otlphttp:
-        # CloudWatch native OTLP metrics endpoint is HTTP-only (no gRPC).
-        # Use metrics_endpoint (exact URL, no path appended). Using `endpoint`
-        # here would append /v1/metrics again -> .../v1/metrics/v1/metrics -> 404.
-        metrics_endpoint: https://monitoring.us-east-1.amazonaws.com/v1/metrics
+      # CloudWatch native OTLP metrics endpoint is HTTP-only (no gRPC).
+      # Use metrics_endpoint (exact URL, no path appended). Using `endpoint`
+      # here would append /v1/metrics again -> .../v1/metrics/v1/metrics -> 404.
+      otlphttp/metrics:
+        metrics_endpoint: https://monitoring.<REGION>.amazonaws.com/v1/metrics
         auth:
           authenticator: sigv4auth
+        sending_queue:
+          enabled: true
+          queue_size: 1000
+      # Transaction Search must be enabled before this endpoint accepts spans.
+      # Covered by the xray:PutTraceSegments inline policy (see README).
+      otlphttp/traces:
+        traces_endpoint: https://xray.<REGION>.amazonaws.com/v1/traces
+        auth:
+          authenticator: sigv4auth/xray
+        sending_queue:
+          enabled: true
+          queue_size: 1000
+      # Log group and stream must exist before the first logs are exported (see file header).
+      # Covered by the scoped logs:PutLogEvents inline policy (see README).
+      otlphttp/logs:
+        logs_endpoint: https://logs.<REGION>.amazonaws.com/v1/logs
+        headers:
+          x-aws-log-group: /otel/application
+          x-aws-log-stream: gateway
+        auth:
+          authenticator: sigv4auth/logs
+        sending_queue:
+          enabled: true
+          queue_size: 1000
 
     extensions:
       health_check:
         endpoint: 0.0.0.0:13133
       sigv4auth:
-        region: us-east-1
+        region: <REGION>
         service: monitoring
+      sigv4auth/xray:
+        region: <REGION>
+        service: xray
+      sigv4auth/logs:
+        region: <REGION>
+        service: logs
 
     service:
-      extensions: [health_check, sigv4auth]
+      extensions: [health_check, sigv4auth, sigv4auth/xray, sigv4auth/logs]
       telemetry:
         metrics:
           level: normal
-          address: 0.0.0.0:8888
+          readers:
+            - pull:
+                exporter:
+                  prometheus:
+                    host: 0.0.0.0
+                    port: 8888
+                    without_type_suffix: true   # keep Part 1 names, e.g. otelcol_exporter_sent_metric_points
+                    without_units: true
       pipelines:
         metrics:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [otlphttp]
+          exporters: [otlphttp/metrics]
         metrics/internal:
           receivers: [prometheus]
-          processors: [batch]
-          exporters: [otlphttp]
+          processors: [cumulative_to_delta, batch]
+          exporters: [otlphttp/metrics]
+        traces:
+          receivers: [otlp]
+          processors: [memory_limiter, batch]
+          exporters: [otlphttp/traces]
+        logs:
+          receivers: [otlp]
+          processors: [memory_limiter, batch]
+          exporters: [otlphttp/logs]
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -105,7 +168,7 @@ spec:
       serviceAccountName: otel-gateway
       containers:
         - name: otel-collector
-          image: otel/opentelemetry-collector-contrib:0.104.0
+          image: otel/opentelemetry-collector-contrib:0.162.0
           args: ["--config=/etc/otel/config.yaml"]
           ports:
             - containerPort: 4317

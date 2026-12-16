@@ -1,7 +1,7 @@
-name: "CloudWatch Unified Data Store (UDS): Overview and Where to Start"
-slug: cloudwatch-uds-overview
+name: "Centralize Logs in CloudWatch: Overview and Where to Start"
+slug: centralize-logs-cloudwatch-overview
 content_type: guide
-description: "The map for the CloudWatch unified data store (UDS) guide set: the decisions in order, how third-party sources get in, and which guide covers each step."
+description: "The map for the guide set on centralizing logs in CloudWatch: the decisions in order, how third-party sources get in, and which guide covers each step."
 workload_type: [operations, security]
 backends: [cloudwatch]
 signals: [logs, metrics, traces]

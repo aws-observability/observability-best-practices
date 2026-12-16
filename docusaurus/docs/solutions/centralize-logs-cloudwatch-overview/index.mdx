@@ -1,11 +1,11 @@
 ---
-title: "CloudWatch Unified Data Store: Overview and Where to Start"
-sidebar_label: UDS Overview
+title: "Centralize Logs in CloudWatch: Overview and Where to Start"
+sidebar_label: Centralize Logs Overview
 ---
 
 import RelatedEvents from '@site/src/components/RelatedEvents';
 
-# CloudWatch Unified Data Store: overview and where to start
+# Centralize logs in CloudWatch: overview and where to start
 
 ## Overview
 
@@ -25,7 +25,7 @@ This page lays out the path from no telemetry to a queried, investigatable store
 
 Each step builds on the one before it.
 
-1. **[Zero-to-query baseline](../cloudwatch-uds-zero-to-query/).** Take an account from empty to a first query with one natively supported source. Everything else builds on telemetry already being in UDS.
+1. **[Zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/).** Take an account from empty to a first query with one natively supported source. Everything else builds on telemetry already being in UDS.
 2. **Bring your third-party sources in.** Managed connectors and telemetry pipelines (direct API or S3 delivery) normalize third-party products to OCSF with no custom code. If you already run a log pipeline that can write to Amazon CloudWatch Logs and transform to OCSF, you can send its output to CloudWatch Logs instead. That data then centralizes and queries like any other UDS log group.
 3. **Centralize then distribute vs distributed centralization.** Decide where the central store lives across accounts: one store for operations and security, which is the AWS SRA default, or separate stores by use case or team. The guide covers the retention and log-class tradeoffs that usually settle it.
 4. **Query and investigate with CloudWatch Omni.** Ask questions of the centralized store in plain language, scope what each team sees with grants and data scopes, and start an investigation with the AWS DevOps Agent.
@@ -36,13 +36,13 @@ Each step builds on the one before it.
 
 ### Get started
 
-1. Open the [zero-to-query baseline](../cloudwatch-uds-zero-to-query/) and bring one natively supported source, such as CloudTrail or VPC Flow Logs, into UDS in a single account.
+1. Open the [zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/) and bring one natively supported source, such as CloudTrail or VPC Flow Logs, into UDS in a single account.
 2. Run your first query, then return to step 2 above to add your third-party sources.
 3. Moving from Security Lake? Read [Querying historical Security Lake data alongside CloudWatch UDS](../security-lake-cloudwatch/) to keep your history queryable while new data lands in UDS. The AWS SRA keeps Security Lake as a supported option, so you can plan the move on your own timeline.
 
 ## Related
 
-- [CloudWatch UDS: zero-to-query baseline](../cloudwatch-uds-zero-to-query/)
+- [Centralize logs in CloudWatch: zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/)
 - [Introducing Amazon CloudWatch Omni](../cw-omni-guide/)
 - [Querying historical Security Lake data alongside CloudWatch UDS](../security-lake-cloudwatch/)
 - [CloudWatch Logs Security Best Practices](../cloudwatch-logs-security/)

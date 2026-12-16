@@ -10,11 +10,11 @@ import RelatedEvents from '@site/src/components/RelatedEvents';
 
 ## Overview
 
-When you migrate your security log management to [Amazon CloudWatch Unified Data Store (unified data store)](https://aws.amazon.com/blogs/aws/amazon-cloudwatch-introduces-unified-data-management-and-analytics-for-operations-security-and-compliance/), you gain a modern, unified destination for operational and security telemetry going forward. But your historical security data — the AWS CloudTrail events, Amazon Virtual Private Cloud (Amazon VPC) Flow Logs, AWS Security Hub findings, and other records you accumulated in [Amazon Security Lake](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html) before the migration — doesn't disappear. It stays exactly where it is, already stored and partitioned in Security Lake's Amazon S3 backed structure.
+When you migrate your security log management to [Amazon CloudWatch](https://aws.amazon.com/blogs/aws/amazon-cloudwatch-introduces-unified-data-management-and-analytics-for-operations-security-and-compliance/), you gain a modern, unified destination for operational and security telemetry going forward. But your historical security data — the AWS CloudTrail events, Amazon Virtual Private Cloud (Amazon VPC) Flow Logs, AWS Security Hub findings, and other records you accumulated in [Amazon Security Lake](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html) before the migration — doesn't disappear. It stays exactly where it is, already stored and partitioned in Security Lake's Amazon S3 backed structure.
 
-This guide shows how to use **Amazon Athena** as a single query console for both your historical Security Lake data and your new CloudWatch unified data store logs — without exporting, copying, or duplicating any data. You can query each data store independently, or combine results from both using `UNION ALL` for cross-platform visibility.
+This guide shows how to use **Amazon Athena** as a single query console for both your historical Security Lake data and your new CloudWatch logs — without exporting, copying, or duplicating any data. You can query each data store independently, or combine results from both using `UNION ALL` for cross-platform visibility.
 
-> **New** log events flow into CloudWatch unified data store as your primary platform.
+> **New** log events flow into CloudWatch as your primary platform.
 > **Historical** events remain in Security Lake.
 > **Athena** queries both from a single console.
 
@@ -26,14 +26,14 @@ This guide shows how to use **Amazon Athena** as a single query console for both
 | **Phase 2 — Dual Ingestion of Security Lake and CloudWatch** | Both Security Lake and CloudWatch simultaneously receive data. This validation period is recommended for a minimum of 24 hours, giving teams time to verify log ingestion and consistency across both platforms before fully migrating over to CloudWatch. If your validation requires more time, review the potential costs of running both services in parallel. |
 | **Phase 3 — CloudWatch Only** | Data sources write exclusively to CloudWatch. All historical Security Lake data remains preserved and accessible — and Athena lets you query both data stores from a single console, either independently or combined using `UNION ALL`. |
 
-Both Security Lake and Amazon CloudWatch unified data store normalize their data to the [Open Cybersecurity Schema Framework (OCSF)](https://schema.ocsf.io/), which means field names like `src_endpoint.ip`, `api.operation`, and `actor.user.name` are consistent across both sources. This consistency makes cross-source queries straightforward — the same field references work whether you're querying Security Lake history or CloudWatch unified data store recent data.
+Both Security Lake and Amazon CloudWatch normalize their data to the [Open Cybersecurity Schema Framework (OCSF)](https://schema.ocsf.io/), which means field names like `src_endpoint.ip`, `api.operation`, and `actor.user.name` are consistent across both sources. This consistency makes cross-source queries straightforward — the same field references work whether you're querying Security Lake history or CloudWatch recent data.
 
 ---
 
 ## When to use this
 
-- You are migrating (or have migrated) security log management from Amazon Security Lake to Amazon CloudWatch unified data store and need to query historical data that remains in Security Lake
-- You need a single query console (Amazon Athena) to access both historical Security Lake data and current CloudWatch unified data store logs without exporting or duplicating data
+- You are migrating (or have migrated) security log management from Amazon Security Lake to Amazon CloudWatch and need to query historical data that remains in Security Lake
+- You need a single query console (Amazon Athena) to access both historical Security Lake data and current CloudWatch logs without exporting or duplicating data
 - You want to perform cross-platform investigations — such as threat hunting, compliance audits, or incident response — spanning data collected before and after your migration
 - You want to avoid building and maintaining ETL pipelines to export historical Security Lake data into CloudWatch
 - You need to compare security events (e.g., CloudTrail, VPC Flow Logs, Security Hub findings) across the migration boundary using `UNION ALL` queries
@@ -53,7 +53,7 @@ Athena cross-catalog queries let you access historical Security Lake data direct
 | **Athena bridges both efficiently** | Security Lake registers its tables in the default [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) (`AwsDataCatalog`). CloudWatch uses an Amazon S3 Tables catalog (`s3tablescatalog/aws-cloudwatch`). Athena can reference both in a single SQL query using fully qualified catalog paths — no data movement required. |
 
 :::tip Result
-You retain full access to your historical Security Lake data for event investigation, threat hunting, and compliance audits — while your new CloudWatch unified data store data flows in as the primary source for ongoing monitoring.
+You retain full access to your historical Security Lake data for event investigation, threat hunting, and compliance audits — while your new CloudWatch data flows in as the primary source for ongoing monitoring.
 :::
 
 ---
@@ -65,9 +65,9 @@ Understanding how the two data stores fit together makes the queries easier to r
 #### Architecture
 
 - **Security Lake** → `"awsdatacatalog"."<database>"."<table>"`
-- **CloudWatch unified data store** → `"s3tablescatalog/aws-cloudwatch"."logs"."<table>"`
+- **CloudWatch** → `"s3tablescatalog/aws-cloudwatch"."logs"."<table>"`
 
-Athena supports querying across multiple Glue catalogs in a single SQL statement. By referencing each source with its fully qualified catalog path, you can query Security Lake and CloudWatch unified data store independently from the same Athena console — or combine results with `UNION ALL` when you need a unified view across both.
+Athena supports querying across multiple Glue catalogs in a single SQL statement. By referencing each source with its fully qualified catalog path, you can query Security Lake and CloudWatch independently from the same Athena console — or combine results with `UNION ALL` when you need a unified view across both.
 
 Both sources normalize their data to OCSF, so field names, types, and structures are consistent across both — making queries intuitive and reliable regardless of which data store you're targeting.
 
@@ -88,7 +88,7 @@ Before running cross-catalog queries, confirm your catalog paths, databases, and
 | | | `amazon_security_lake_table_us_east_1_eks_audit_2_0` |
 | | | `amazon_security_lake_table_us_east_1_lambda_execution_2_0` |
 
-#### CloudWatch Unified Data Store Tables
+#### CloudWatch Tables
 
 | Catalog | Database | Example Tables |
 |---|---|---|
@@ -104,7 +104,7 @@ The Security Lake database and table names include your deployment Region. The e
 :::
 
 :::tip Discovering Your Table Names
-Your table names may vary depending on your Region, Security Lake configuration, and which CloudWatch unified data store data sources you have enabled. Verify your table names by running:
+Your table names may vary depending on your Region, Security Lake configuration, and which CloudWatch data sources you have enabled. Verify your table names by running:
 
 ```sql
 SHOW TABLES IN "s3tablescatalog/aws-cloudwatch"."logs"
@@ -115,12 +115,12 @@ SHOW TABLES IN "s3tablescatalog/aws-cloudwatch"."logs"
 
 ### Querying Both Data Stores from Athena
 
-After migrating to CloudWatch unified data store, Athena becomes your single query console for both historical and current security data. Security Lake tables are registered in the AWS Glue Data Catalog, and CloudWatch unified data store tables are registered in an S3 Tables catalog. Athena can access both — no data movement, no export pipelines, no duplication.
+After migrating to CloudWatch, Athena becomes your single query console for both historical and current security data. Security Lake tables are registered in the AWS Glue Data Catalog, and CloudWatch tables are registered in an S3 Tables catalog. Athena can access both — no data movement, no export pipelines, no duplication.
 
 The sections below walk through three levels of querying:
 
 1. **Querying Security Lake** — access your historical archive directly
-2. **Querying CloudWatch unified data store** — access your current data via S3 Tables
+2. **Querying CloudWatch** — access your current data via S3 Tables
 3. **Combining both with UNION ALL** — view historical and recent data side by side in a single result set
 
 #### Syntax Overview
@@ -132,7 +132,7 @@ The general pattern for referencing a table from a specific catalog:
 SELECT ...
 FROM "awsdatacatalog"."amazon_security_lake_glue_db_us_east_1"."table_name"
 
--- CloudWatch Unified Data Store (S3 Tables Catalog)
+-- CloudWatch (S3 Tables Catalog)
 SELECT ...
 FROM "s3tablescatalog/aws-cloudwatch"."logs"."table_name"
 ```
@@ -141,7 +141,7 @@ FROM "s3tablescatalog/aws-cloudwatch"."logs"."table_name"
 
 ### Available Tables Reference
 
-Use these tables as a reference when building your own queries. Both Security Lake and CloudWatch unified data store use OCSF normalization, so the field names are consistent across data source types.
+Use these tables as a reference when building your own queries. Both Security Lake and CloudWatch use OCSF normalization, so the field names are consistent across data source types.
 
 #### Security Lake
 
@@ -158,7 +158,7 @@ Use these tables as a reference when building your own queries. Both Security La
 In OCSF v2 (1.1.0), Security Hub CSPM findings map to multiple OCSF class names — Vulnerability Finding, Compliance Finding, or Detection Finding — depending on the finding type.
 :::
 
-#### CloudWatch Unified Data Store
+#### CloudWatch
 
 | Table | OCSF Class | Common Query Fields |
 |---|---|---|
@@ -173,7 +173,7 @@ In OCSF v2 (1.1.0), Security Hub CSPM findings map to multiple OCSF class names 
 | `aws_security_hub__detection_finding` | Detection Finding | `finding_info.title`, `finding_info.uid`, `cloud.account.uid`, `severity`, `status`, `time_dt` |
 
 :::tip Table Name Discovery
-CloudWatch unified data store table names are generated based on the data source name and type configured in your association. Run the following in Athena to discover your available tables:
+CloudWatch table names are generated based on the data source name and type configured in your association. Run the following in Athena to discover your available tables:
 
 ```sql
 SHOW TABLES IN "s3tablescatalog/aws-cloudwatch"."logs"
@@ -259,13 +259,13 @@ LIMIT 25;
 
 ---
 
-### Part 2 — Querying CloudWatch Unified Data Store (Recent Data)
+### Part 2 — Querying CloudWatch (Recent Data)
 
-After migration, your new security data flows into CloudWatch unified data store and is stored in Amazon S3 Tables. These queries run against the `s3tablescatalog/aws-cloudwatch` catalog and access OCSF-formatted data collected after your migration.
+After migration, your new security data flows into CloudWatch and is stored in Amazon S3 Tables. These queries run against the `s3tablescatalog/aws-cloudwatch` catalog and access OCSF-formatted data collected after your migration.
 
 #### Example 2a — Recent CloudTrail Management Events
 
-Query recent CloudTrail management events from CloudWatch unified data store. The same OCSF field names used in Security Lake queries work here.
+Query recent CloudTrail management events from CloudWatch. The same OCSF field names used in Security Lake queries work here.
 
 <details>
 <summary>View SQL Query</summary>
@@ -288,7 +288,7 @@ LIMIT 25;
 
 #### Example 2b — Recent VPC Flow Logs
 
-Query recent VPC Flow Logs from CloudWatch unified data store.
+Query recent VPC Flow Logs from CloudWatch.
 
 <details>
 <summary>View SQL Query</summary>
@@ -313,7 +313,7 @@ LIMIT 25;
 
 #### Example 2c — Recent Security Hub Findings
 
-Query recent Security Hub compliance findings from CloudWatch unified data store.
+Query recent Security Hub compliance findings from CloudWatch.
 
 <details>
 <summary>View SQL Query</summary>
@@ -334,10 +334,10 @@ LIMIT 25;
 
 </details>
 
-:::info Security Hub Finding Types in CloudWatch Unified Data Store
-Security Hub findings map to multiple OCSF event classes in CloudWatch unified data store. Depending on the finding type, your data may be in one of these tables:
+:::info Security Hub Finding Types in CloudWatch
+Security Hub findings map to multiple OCSF event classes in CloudWatch. Depending on the finding type, your data may be in one of these tables:
 
-| CW UDS Table | Finding Type |
+| CloudWatch Table | Finding Type |
 |---|---|
 | `aws_security_hub__compliance_finding` | Compliance check results |
 | `aws_security_hub__detection_finding` | Threat detection findings |
@@ -351,16 +351,16 @@ Run `SHOW TABLES IN "s3tablescatalog/aws-cloudwatch"."logs"` to discover your av
 
 ### Part 3 — Combining Both Data Stores with UNION ALL
 
-Once you're comfortable querying each data store independently, you can combine results from both in a single query using `UNION ALL`. This gives you a unified view across the migration boundary — historical data from Security Lake and recent data from CloudWatch unified data store, side by side.
+Once you're comfortable querying each data store independently, you can combine results from both in a single query using `UNION ALL`. This gives you a unified view across the migration boundary — historical data from Security Lake and recent data from CloudWatch, side by side.
 
 The key to making `UNION ALL` work well is using specific filters (e.g., a particular API operation, IP address, or finding title) so that both sides return relevant, comparable results. Without filters, the `LIMIT` will be consumed by whichever side returns rows first, and you may not see results from both data stores.
 
 :::caution Why UNION ALL Instead of JOIN?
-Cross-catalog JOINs between the AWS Glue Data Catalog (Security Lake) and S3 Tables catalog (CloudWatch unified data store) are technically possible in Athena, but they have significant performance and cost limitations. Athena cannot efficiently push down predicates across different catalog types, which results in large full-table scans on both sides before the join is evaluated. This leads to long-running queries and higher costs (Athena charges $5 per TB scanned). Using `UNION ALL` avoids this by running each query independently against its own catalog with proper partition pruning, then combining the results — delivering faster performance at lower cost.
+Cross-catalog JOINs between the AWS Glue Data Catalog (Security Lake) and S3 Tables catalog (CloudWatch) are technically possible in Athena, but they have significant performance and cost limitations. Athena cannot efficiently push down predicates across different catalog types, which results in large full-table scans on both sides before the join is evaluated. This leads to long-running queries and higher costs (Athena charges $5 per TB scanned). Using `UNION ALL` avoids this by running each query independently against its own catalog with proper partition pruning, then combining the results — delivering faster performance at lower cost.
 :::
 
 :::info Time Window Guidance
-The WHERE clauses in these examples use hardcoded date ranges for both data sources to reflect the migration scenario. Security Lake filters target your historical archive (e.g., `TIMESTAMP '2025-01-01'` to `TIMESTAMP '2025-06-01'`), while CloudWatch unified data store filters target the period after migration (e.g., `TIMESTAMP '2025-06-01'` to `TIMESTAMP '2025-07-01'`). Replace these with the actual dates that match your migration timeline and retention periods.
+The WHERE clauses in these examples use hardcoded date ranges for both data sources to reflect the migration scenario. Security Lake filters target your historical archive (e.g., `TIMESTAMP '2025-01-01'` to `TIMESTAMP '2025-06-01'`), while CloudWatch filters target the period after migration (e.g., `TIMESTAMP '2025-06-01'` to `TIMESTAMP '2025-07-01'`). Replace these with the actual dates that match your migration timeline and retention periods.
 :::
 
 #### UNION ALL Query Template
@@ -378,11 +378,11 @@ WHERE time_dt BETWEEN TIMESTAMP '<YYYY-MM-DD>' AND TIMESTAMP '<YYYY-MM-DD>'
 UNION ALL
 
 SELECT
-    'CloudWatch UDS'  AS source,
+    'CloudWatch'      AS source,
     <field_1>         AS <alias>,
     <field_2>         AS <alias>,
     time_dt
-FROM "s3tablescatalog/aws-cloudwatch"."logs"."<cw_uds_table>"
+FROM "s3tablescatalog/aws-cloudwatch"."logs"."<cloudwatch_table>"
 WHERE time_dt BETWEEN TIMESTAMP '<YYYY-MM-DD>' AND TIMESTAMP '<YYYY-MM-DD>'
     AND <specific_filter>
 
@@ -412,7 +412,7 @@ WHERE time_dt BETWEEN TIMESTAMP '2025-01-01' AND TIMESTAMP '2025-06-01'
 UNION ALL
 
 SELECT
-    'CloudWatch UDS'     AS source,
+    'CloudWatch'         AS source,
     api.operation        AS event_name,
     api.service.name     AS event_source,
     actor.user.name      AS username,
@@ -446,7 +446,7 @@ LIMIT 50;
 
 #### Example 3b — Rejected VPC Flows Across Both Time Periods
 
-Compare rejected network flows from Security Lake (historical) and CloudWatch unified data store (recent). This is useful for validating that security group and NACL rules are producing consistent deny patterns before and after migration.
+Compare rejected network flows from Security Lake (historical) and CloudWatch (recent). This is useful for validating that security group and NACL rules are producing consistent deny patterns before and after migration.
 
 <details>
 <summary>View SQL Query</summary>
@@ -467,7 +467,7 @@ WHERE time_dt BETWEEN TIMESTAMP '2025-01-01' AND TIMESTAMP '2025-06-01'
 UNION ALL
 
 SELECT
-    'CloudWatch UDS'             AS source,
+    'CloudWatch'                 AS source,
     src_endpoint.ip              AS source_ip,
     dst_endpoint.ip              AS dest_ip,
     dst_endpoint.port            AS dest_port,
@@ -522,7 +522,7 @@ WHERE time_dt BETWEEN TIMESTAMP '2025-01-01' AND TIMESTAMP '2025-06-01'
 UNION ALL
 
 SELECT
-    'CloudWatch UDS'         AS source,
+    'CloudWatch'             AS source,
     finding_info.title       AS finding_title,
     finding_info.uid         AS finding_uid,
     severity,
@@ -552,14 +552,14 @@ LIMIT 50;
 | Include MEDIUM severity | Change `severity_id >= 4` to `severity_id >= 3` in both SELECT blocks |
 | Filter by finding status | Add `AND status = 'New'` to both SELECT blocks to find unresolved findings |
 | Focus on a specific account | Add `AND cloud.account.uid = '[ACCOUNT_ID]'` to both SELECT blocks |
-| Query vulnerability findings | Replace the CW UDS table with `aws_security_hub__vulnerability_finding` |
+| Query vulnerability findings | Replace the CloudWatch table with `aws_security_hub__vulnerability_finding` |
 
 ---
 
 ## Related
 
 - [Amazon Security Lake User Guide](https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html)
-- [Amazon CloudWatch Unified Data Store announcement](https://aws.amazon.com/blogs/aws/amazon-cloudwatch-introduces-unified-data-management-and-analytics-for-operations-security-and-compliance/)
+- [Amazon CloudWatch unified data management and analytics announcement](https://aws.amazon.com/blogs/aws/amazon-cloudwatch-introduces-unified-data-management-and-analytics-for-operations-security-and-compliance/)
 - [Open Cybersecurity Schema Framework (OCSF)](https://schema.ocsf.io/)
 - [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html)
 

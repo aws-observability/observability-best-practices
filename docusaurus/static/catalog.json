@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:01:51.289008+00:00",
+  "generated_at": "2026-12-16T23:26:57.918424+00:00",
   "schema_version": "1.0",
   "solutions": [
     {
@@ -925,7 +925,7 @@
       "name": "Querying Security Lake with CloudWatch",
       "slug": "security-lake-cloudwatch",
       "content_type": "guide",
-      "description": "Query historical Security Lake data alongside CloudWatch unified data store logs using Athena cross-catalog queries.",
+      "description": "Query historical Security Lake data alongside CloudWatch logs using Athena cross-catalog queries.",
       "workload_type": [
         "security"
       ],

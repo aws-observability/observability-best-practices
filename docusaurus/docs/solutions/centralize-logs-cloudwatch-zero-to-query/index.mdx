@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## Overview
 
-[Amazon CloudWatch unified data store (UDS)](https://aws.amazon.com/cloudwatch/features/unified-data-and-telemetry/) consolidates operational, security, and compliance logs into one place to store, query, and investigate. This guide takes one AWS account from no telemetry to a first answer in [CloudWatch Omni](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-omni.html).
+[Amazon CloudWatch](https://aws.amazon.com/cloudwatch/features/unified-data-and-telemetry/) consolidates operational, security, and compliance logs into one place to store, query, and investigate. This guide takes one AWS account from no telemetry to a first answer in [CloudWatch Omni](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-omni.html).
 
 The guide has two parts:
 
@@ -24,8 +24,8 @@ Run Part 1 in a test or development account, not in production. The steps turn o
 
 ## When to use this
 
-- You want to try CloudWatch UDS with your own AWS logs and see a first result quickly.
-- You are evaluating UDS for operations, security, or both, and want to know what the setup involves before you plan a rollout.
+- You want to try centralizing your own AWS logs in CloudWatch and see a first result quickly.
+- You are evaluating CloudWatch as one log store for operations, security, or both, and want to know what the setup involves before you plan a rollout.
 - You have a working test setup and want the infrastructure as code that matches it.
 
 ## Guidance
@@ -43,13 +43,13 @@ Ingestion and storage are billed at standard CloudWatch rates. Omni includes a m
 
 ### Architecture
 
-![CloudWatch unified data store, zero to query. In a member account, natively supported AWS sources (AWS CloudTrail, VPC Flow Logs, Application Load Balancer access logs, Amazon S3 server access logs) are turned on by a CloudWatch telemetry rule scoped to the organization, an OU, or an account (step 1). They land in CloudWatch Logs log groups in the unified data store, where you validate them with the aggregate log-group summary check, and an optional CloudWatch telemetry pipeline normalizes them to OCSF 1.5 in place (steps 2 and 3). An optional centralization rule copies new data from every account and Region in scope to a central account, either the Security Tooling account (the AWS SRA default for all telemetry) or an observability account (step 4). You then query where the data lands or in the central account (step 5), primarily by asking in plain language in CloudWatch Omni, and also with Log Analytics in the CloudWatch Logs console or Amazon Athena over S3 Tables.](/img/cloudops/solutions/cloudwatch-uds/uds-zero-to-query-flow.png)
+![Centralize logs in CloudWatch, zero to query. In a member account, natively supported AWS sources (AWS CloudTrail, VPC Flow Logs, Application Load Balancer access logs, Amazon S3 server access logs) are turned on by a CloudWatch telemetry rule scoped to the organization, an OU, or an account (step 1). They land in CloudWatch Logs log groups, where you validate them with the aggregate log-group summary check, and an optional CloudWatch telemetry pipeline normalizes them to OCSF 1.5 in place (steps 2 and 3). An optional centralization rule copies new data from every account and Region in scope to a central account, either the Security Tooling account (the AWS SRA default for all telemetry) or an observability account (step 4). You then query where the data lands or in the central account (step 5), primarily by asking in plain language in CloudWatch Omni, and also with Log Analytics in the CloudWatch Logs console or Amazon Athena over S3 Tables.](/img/cloudops/solutions/centralize-logs-cloudwatch/zero-to-query-flow.png)
 
 Three capabilities do the work, and it helps to keep them apart:
 
 - **Telemetry (enablement) rules** decide *whether* logs are collected.
 - **Centralization rules** decide *where* logs are stored across accounts and Regions.
-- **The unified data store** normalizes the data (OCSF) and makes it queryable in CloudWatch Omni, in the CloudWatch Logs console, and as Apache Iceberg tables through [S3 Tables](https://aws.amazon.com/s3/features/tables/).
+- **CloudWatch Logs** stores the data, normalizes it (OCSF) through telemetry pipelines, and makes it queryable in CloudWatch Omni, in the CloudWatch Logs console, and as Apache Iceberg tables through [S3 Tables](https://aws.amazon.com/s3/features/tables/).
 
 ### Part 1: set it up in the console
 
@@ -486,7 +486,7 @@ When you are done testing, remove what you created so it stops incurring charges
 - [Centralize logs in CloudWatch: overview and where to start](../centralize-logs-cloudwatch-overview/): the map and recommended order for this guide set.
 - [Introducing Amazon CloudWatch Omni](../cw-omni-guide/)
 - [CloudWatch Logs Security Best Practices](../cloudwatch-logs-security/)
-- [Querying historical Security Lake data alongside CloudWatch UDS](../security-lake-cloudwatch/)
+- [Querying historical Security Lake data alongside CloudWatch](../security-lake-cloudwatch/)
 
 ## Related Events
 

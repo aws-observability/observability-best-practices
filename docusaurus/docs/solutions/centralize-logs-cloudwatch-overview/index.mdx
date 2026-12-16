@@ -9,9 +9,9 @@ import RelatedEvents from '@site/src/components/RelatedEvents';
 
 ## Overview
 
-[Amazon CloudWatch unified data store (UDS)](https://aws.amazon.com/cloudwatch/features/unified-data-and-telemetry/) consolidates operational, security, and compliance logs from AWS and third-party sources into one place to store, query, and analyze. It normalizes them to a common schema (OCSF), and you query and investigate them in CloudWatch Omni. UDS serves operations and security from the same store. The [AWS Security Reference Architecture (AWS SRA)](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html) recommends UDS as the primary option for centralized log collection and analytics across an organization, with Amazon Security Lake as the secondary option. The SRA places UDS in the Security Tooling account (the Audit account in AWS Control Tower), as the home for operational, security, and compliance telemetry.
+[Amazon CloudWatch](https://aws.amazon.com/cloudwatch/features/unified-data-and-telemetry/) consolidates operational, security, and compliance logs from AWS and third-party sources into one place to store, query, and analyze. It normalizes them to a common schema (OCSF), and you query and investigate them in CloudWatch Omni. One store serves operations and security. The [AWS Security Reference Architecture (AWS SRA)](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html) recommends CloudWatch as the primary option for centralized log collection and analytics across an organization, with Amazon Security Lake as the secondary option. The SRA places this central CloudWatch store in the Security Tooling account (the Audit account in AWS Control Tower), as the home for operational, security, and compliance telemetry.
 
-This page lays out the path from no telemetry to a queried, investigatable store, and points to the guide for each step. Many teams, including those moving from Amazon Security Lake, want to see their own third-party data, from security tools and operational systems alike, arrive in UDS, normalized and queryable, before they commit. The guides walk through that end to end.
+This page lays out the path from no telemetry to a queried, investigatable store, and points to the guide for each step. Many teams, including those moving from Amazon Security Lake, want to see their own third-party data, from security tools and operational systems alike, arrive in CloudWatch, normalized and queryable, before they commit. The guides walk through that end to end.
 
 ## When to use this
 
@@ -25,8 +25,8 @@ This page lays out the path from no telemetry to a queried, investigatable store
 
 Each step builds on the one before it.
 
-1. **[Zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/).** Take an account from empty to a first query with one natively supported source. Everything else builds on telemetry already being in UDS.
-2. **Bring your third-party sources in.** Managed connectors and telemetry pipelines (direct API or S3 delivery) normalize third-party products to OCSF with no custom code. If you already run a log pipeline that can write to Amazon CloudWatch Logs and transform to OCSF, you can send its output to CloudWatch Logs instead. That data then centralizes and queries like any other UDS log group.
+1. **[Zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/).** Take an account from empty to a first query with one natively supported source. Everything else builds on telemetry already being in CloudWatch.
+2. **Bring your third-party sources in.** Managed connectors and telemetry pipelines (direct API or S3 delivery) normalize third-party products to OCSF with no custom code. If you already run a log pipeline that can write to Amazon CloudWatch Logs and transform to OCSF, you can send its output to CloudWatch Logs instead. That data then centralizes and queries like any other log group.
 3. **Centralize then distribute vs distributed centralization.** Decide where the central store lives across accounts: one store for operations and security, which is the AWS SRA default, or separate stores by use case or team. The guide covers the retention and log-class tradeoffs that usually settle it.
 4. **Query and investigate with CloudWatch Omni.** Ask questions of the centralized store in plain language, scope what each team sees with grants and data scopes, and start an investigation with the AWS DevOps Agent.
 
@@ -36,15 +36,15 @@ Each step builds on the one before it.
 
 ### Get started
 
-1. Open the [zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/) and bring one natively supported source, such as CloudTrail or VPC Flow Logs, into UDS in a single account.
+1. Open the [zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/) and bring one natively supported source, such as CloudTrail or VPC Flow Logs, into CloudWatch in a single account.
 2. Run your first query, then return to step 2 above to add your third-party sources.
-3. Moving from Security Lake? Read [Querying historical Security Lake data alongside CloudWatch UDS](../security-lake-cloudwatch/) to keep your history queryable while new data lands in UDS. The AWS SRA keeps Security Lake as a supported option, so you can plan the move on your own timeline.
+3. Moving from Security Lake? Read [Querying historical Security Lake data alongside CloudWatch](../security-lake-cloudwatch/) to keep your history queryable while new data lands in CloudWatch. The AWS SRA keeps Security Lake as a supported option, so you can plan the move on your own timeline.
 
 ## Related
 
 - [Centralize logs in CloudWatch: zero-to-query baseline](../centralize-logs-cloudwatch-zero-to-query/)
 - [Introducing Amazon CloudWatch Omni](../cw-omni-guide/)
-- [Querying historical Security Lake data alongside CloudWatch UDS](../security-lake-cloudwatch/)
+- [Querying historical Security Lake data alongside CloudWatch](../security-lake-cloudwatch/)
 - [CloudWatch Logs Security Best Practices](../cloudwatch-logs-security/)
 - [AWS SRA: Security OU – Security Tooling account](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html)
 - [AWS SRA: Security OU – Log Archive account](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/log-archive.html)

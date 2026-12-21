@@ -2,37 +2,25 @@
   {
     "theme": "Amazon CloudWatch Omni",
     "level": 200,
-    "format": "Technical talk",
-    "name": "Introducing Amazon CloudWatch Omni",
-    "description": "Amazon CloudWatch Omni is the next generation of CloudWatch, an AI-powered observability experience for AI agents and applications, built on open standards and delivered outside of the AWS Console.",
-    "date": "Wed 25 Nov",
-    "time": "04:30 – 05:30 UTC",
+    "format": "Hands-on workshop",
+    "name": "One Observability Workshop: AI-Powered CloudWatch Omni Fundamentals",
+    "description": "Omni is the next generation of Amazon CloudWatch. It monitors agents, applications and infrastructure together from a web UI and IDE extension. Built on open standards, it runs on your existing CloudWatch setup without changes.",
+    "date": "Thu 14 Jan",
+    "time": "04:00 – 06:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/apj/smb/e/19401/introducing-amazon-cloudwatch-omni",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/e05ca/one-observability-workshop-ai-powered-cloudwatch-omni-fundamentals",
     "additionalDates": [
       {
-        "date": "Tue 15 Dec",
-        "time": "03:30 – 04:30 UTC",
+        "date": "Thu 21 Jan",
+        "time": "17:30 – 19:30 UTC",
         "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/fe4e4/introducing-amazon-cloudwatch-omni"
+        "registerUrl": "https://aws-experience.com/amer/smb/e/a49cb/one-observability-workshop-ai-powered-cloudwatch-omni-fundamentals"
       },
       {
-        "date": "Wed 16 Dec",
-        "time": "18:00 – 19:00 UTC",
+        "date": "Wed 27 Jan",
+        "time": "09:30 – 11:30 UTC",
         "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/ca57b/introducing-amazon-cloudwatch-omni"
-      },
-      {
-        "date": "Wed 6 Jan",
-        "time": "04:30 – 05:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/1332c/introducing-amazon-cloudwatch-omni"
-      },
-      {
-        "date": "Wed 13 Jan",
-        "time": "18:00 – 19:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/60d5e/introducing-amazon-cloudwatch-omni"
+        "registerUrl": "https://aws-experience.com/emea/smb/e/d43f0/one-observability-workshop-ai-powered-cloudwatch-omni-fundamentals"
       }
     ],
     "topics": [
@@ -42,18 +30,16 @@
   },
   {
     "theme": "Amazon CloudWatch Omni",
-    "level": 200,
+    "level": 300,
     "format": "Hands-on workshop",
-    "name": "Developer Happy Hour with Amazon CloudWatch Omni and DevOps Agent",
-    "description": "This happy hour is a relaxed setting to talk with peers and AWS experts about how Amazon CloudWatch Omni brings your telemetry into one place, and how you can use that data to build and run agents that help detect, investigate, and resolve issues",
-    "date": "Tue 1 Dec",
-    "time": "02:00 – 04:00 UTC",
+    "name": "One Observability Workshop: AI-Powered CloudWatch Omni Deep Dive",
+    "description": "Amazon CloudWatch Omni is AI-powered observability for agents, apps and infrastructure. In this hands-on deep dive, use Omni to find a silent agent regression in production traces, reproduce it in your IDE, fix it and validate on live traffic.",
+    "date": "Thu 21 Jan",
+    "time": "04:30 – 07:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/06216/beat-the-agent-developer-happy-hour-with-amazon-cloudwatch-omni",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/022e8/one-observability-workshop-ai-powered-cloudwatch-omni-deep-dive",
     "additionalDates": [],
     "topics": [
-      "devops-agent",
-      "aiops",
       "cloudwatch",
       "apm"
     ]
@@ -62,42 +48,59 @@
     "theme": "One Observability Workshop",
     "level": 300,
     "format": "Hands-on workshop",
-    "name": "Hands-On AWS Observability: Mastering CloudWatch Logs",
-    "description": "This workshop is aimed at providing an hands-on experience for you on CloudWatch Logs variety of toolsets AWS offers to setup monitoring and observability on your applications.",
-    "date": "Tue 24 Nov",
-    "time": "04:30 – 06:30 UTC",
+    "name": "Hands-On AWS Observability: Mastering CloudWatch Metrics, Alarms & Dashboards",
+    "description": "Join us for an intensive, hands-on workshop where you'll gain advanced practical experience with Amazon CloudWatch Metrics, Alarms, and Dashboards.",
+    "date": "Tue 22 Dec",
+    "time": "20:00 – 22:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/apj/smb/e/f1870/hands-on-aws-observability-mastering-cloudwatch-logs",
+    "registerUrl": "https://aws-experience.com/amer/smb/e/df765/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards",
     "additionalDates": [
       {
-        "date": "Tue 24 Nov",
+        "date": "Tue 12 Jan",
+        "time": "04:30 – 06:30 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/apj/smb/e/043f7/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards"
+      },
+      {
+        "date": "Tue 19 Jan",
+        "time": "17:00 – 19:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/79a24/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards"
+      },
+      {
+        "date": "Tue 16 Feb",
         "time": "14:00 – 16:00 UTC",
         "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/541f8/hands-on-aws-observability-mastering-cloudwatch-logs"
-      },
-      {
-        "date": "Wed 25 Nov",
-        "time": "09:30 – 11:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/emea/smb/e/e215c/hands-on-aws-observability-mastering-cloudwatch-logs"
-      },
-      {
-        "date": "Tue 8 Dec",
-        "time": "23:00 – 01:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/78296/hands-on-aws-observability-mastering-cloudwatch-logs"
-      },
-      {
-        "date": "Wed 9 Dec",
-        "time": "12:00 – 14:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/latam/smb/e/a1429/hands-on-aws-observability-mastering-cloudwatch-logs"
-      },
+        "registerUrl": "https://aws-experience.com/amer/smb/e/d43f2/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards"
+      }
+    ],
+    "topics": [
+      "metrics",
+      "cloudwatch"
+    ]
+  },
+  {
+    "theme": "One Observability Workshop",
+    "level": 200,
+    "format": "Hands-on workshop",
+    "name": "Hands-On AWS Observability: Mastering CloudWatch Logs",
+    "description": "One Observability Workshop - Logs",
+    "date": "Wed 23 Dec",
+    "time": "17:00 – 19:00 UTC",
+    "location": "Online",
+    "registerUrl": "https://aws-experience.com/amer/smb/e/c5fef/hands-on-aws-observability-mastering-cloudwatch-logs",
+    "additionalDates": [
       {
         "date": "Wed 6 Jan",
         "time": "04:30 – 06:30 UTC",
         "location": "Online",
         "registerUrl": "https://aws-experience.com/apj/smb/event/11b12210-e047-4489-bc0c-28d578b7e5ac"
+      },
+      {
+        "date": "Wed 17 Feb",
+        "time": "17:00 – 19:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/0c06e/hands-on-aws-observability-mastering-cloudwatch-logs"
       }
     ],
     "topics": [
@@ -111,16 +114,16 @@
     "format": "Hands-on workshop",
     "name": "Hands-On AWS Observability: Mastering Application Performance Monitoring (APM)",
     "description": "This workshop is aimed at providing an hands-on experience for you on Application Performance Monitoring (APM) that AWS offers to setup monitoring and observability on your applications.",
-    "date": "Mon 7 Dec",
-    "time": "14:00 – 16:00 UTC",
+    "date": "Mon 4 Jan",
+    "time": "04:30 – 06:30 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/9cc5a/hands-on-aws-observability-mastering-application-performance-monitoring-apm",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/ab495/hands-on-aws-observability-mastering-application-performance-monitoring-apm",
     "additionalDates": [
       {
-        "date": "Mon 4 Jan",
-        "time": "04:30 – 06:30 UTC",
+        "date": "Tue 5 Jan",
+        "time": "09:30 – 11:30 UTC",
         "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/ab495/hands-on-aws-observability-mastering-application-performance-monitoring-apm"
+        "registerUrl": "https://aws-experience.com/emea/smb/e/67f75/hands-on-aws-observability-mastering-application-performance-monitoring-apm"
       }
     ],
     "topics": [
@@ -130,144 +133,16 @@
     ]
   },
   {
-    "theme": "One Observability Workshop",
+    "theme": "CloudWatch Fundamentals & What's New",
     "level": 300,
     "format": "Hands-on workshop",
-    "name": "Hands-On AWS Observability: Mastering CloudWatch Metrics, Alarms & Dashboards",
-    "description": "Join us for an intensive, hands-on workshop where you'll gain advanced practical experience with Amazon CloudWatch Metrics, Alarms, and Dashboards.",
-    "date": "Thu 17 Dec",
-    "time": "14:00 – 16:00 UTC",
+    "name": "AWS Ops Agent Workshop",
+    "description": "AWS Ops Agent is an AI agent that autonomously investigates, resolves, and prevents incidents across cloud apps. It correlates metrics, logs, traces, and deployments from CloudWatch and third-party tools for real-time root cause analysis.",
+    "date": "Tue 5 Jan",
+    "time": "04:00 – 06:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/54442/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/ec815/aws-devops-agent-workshop",
     "additionalDates": [
-      {
-        "date": "Tue 19 Jan",
-        "time": "17:00 – 19:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/79a24/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards"
-      }
-    ],
-    "topics": [
-      "metrics",
-      "cloudwatch"
-    ]
-  },
-  {
-    "theme": "CloudWatch Fundamentals & What's New",
-    "level": 200,
-    "format": "Technical talk",
-    "name": "Inference Operations on AWS: Observe, Govern & Optimize Amazon Bedrock [APAC]",
-    "description": "See how Amazon CloudWatch Omni and AWS CloudTrail work together to observe, govern, and optimize Amazon Bedrock for your GenAI efforts.",
-    "date": "Wed 16 Dec",
-    "time": "00:00 – 01:00 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/47104/inference-operations-on-aws-observe-govern--optimize-amazon-bedrock-apac",
-    "additionalDates": [],
-    "topics": [
-      "genai",
-      "ai-ml",
-      "cloudwatch"
-    ]
-  },
-  {
-    "theme": "CloudWatch Fundamentals & What's New",
-    "level": 200,
-    "format": "Technical talk",
-    "name": "Agentic Operations and Observability Reinvent Recap",
-    "description": "Couldn't make it to re:Invent, or want a closer look at what launched? Join us to explore the latest Agentic Operations and Observability announcements. Modern applications keep getting more distributed and dynamic, and operations teams struggle with",
-    "date": "Wed 16 Dec",
-    "time": "16:00 – 17:00 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/d7d0f/agentic-operations-and-observability-reinvent-recap",
-    "additionalDates": [],
-    "topics": [
-      "cloudwatch",
-      "general"
-    ]
-  },
-  {
-    "theme": "CloudWatch Fundamentals & What's New",
-    "level": 200,
-    "format": "Technical talk",
-    "name": "Inference Operations on AWS: Observe, Govern & Optimize Amazon Bedrock [NAMER / EMEA]",
-    "description": "See how Amazon CloudWatch Omni and AWS CloudTrail work together to observe, govern, and optimize Amazon Bedrock for your GenAI efforts.",
-    "date": "Thu 17 Dec",
-    "time": "16:00 – 17:00 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/e1a02/inference-operations-on-aws-observe-govern--optimize-amazon-bedrock-namer--emea",
-    "additionalDates": [],
-    "topics": [
-      "genai",
-      "ai-ml",
-      "cloudwatch"
-    ]
-  },
-  {
-    "theme": "DevOps Agent",
-    "level": 300,
-    "format": "Technical talk",
-    "name": "Evolution of the Single Pane of Glass: From Dashboards to DevOps Agents",
-    "description": "Enterprise downtime costs $300K-$5M per hour — yet traditional observability dashboards keep failing us. Here's why the \"single-pane-of-glass\" dream was broken from the start, and what's replacing it.",
-    "date": "Tue 24 Nov",
-    "time": "15:00 – 16:00 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/2974e/evolution-of-the-single-pane-of-glass-from-dashboards-to-devops-agents",
-    "additionalDates": [
-      {
-        "date": "Wed 25 Nov",
-        "time": "04:30 – 05:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/eb375/evolution-of-the-single-pane-of-glass-from-dashboards-to-devops-agents"
-      },
-      {
-        "date": "Thu 26 Nov",
-        "time": "11:00 – 12:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/emea/smb/e/4c86f/evolution-of-the-single-pane-of-glass-from-dashboards-to-devops-agents"
-      }
-    ],
-    "topics": [
-      "devops-agent",
-      "aiops",
-      "metrics",
-      "cloudwatch"
-    ]
-  },
-  {
-    "theme": "DevOps Agent",
-    "level": 300,
-    "format": "Hands-on workshop",
-    "name": "AWS DevOps Agent Workshop",
-    "description": "AWS DevOps Agent is an AI agent that autonomously investigates, resolves, and prevents incidents across cloud apps. It correlates metrics, logs, traces, and deployments from CloudWatch and third-party tools for real-time root cause analysis.",
-    "date": "Tue 1 Dec",
-    "time": "17:30 – 19:30 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/e1a8c/aws-devops-agent-workshop",
-    "additionalDates": [
-      {
-        "date": "Tue 8 Dec",
-        "time": "04:00 – 06:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/dee0b/aws-devops-agent-workshop"
-      },
-      {
-        "date": "Wed 9 Dec",
-        "time": "09:30 – 11:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/emea/smb/e/78170/aws-devops-agent-workshop"
-      },
-      {
-        "date": "Thu 10 Dec",
-        "time": "17:30 – 19:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/515a4/aws-devops-agent-workshop"
-      },
-      {
-        "date": "Tue 5 Jan",
-        "time": "04:00 – 06:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/ec815/aws-devops-agent-workshop"
-      },
       {
         "date": "Wed 6 Jan",
         "time": "17:30 – 19:30 UTC",
@@ -285,68 +160,158 @@
         "time": "04:00 – 06:00 UTC",
         "location": "Online",
         "registerUrl": "https://aws-experience.com/apj/smb/e/de940/aws-devops-agent-workshop"
+      },
+      {
+        "date": "Tue 2 Feb",
+        "time": "04:00 – 06:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/apj/smb/e/6797f/aws-devops-agent-workshop"
+      },
+      {
+        "date": "Wed 3 Feb",
+        "time": "17:30 – 19:30 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/a0e40/aws-devops-agent-workshop"
+      },
+      {
+        "date": "Tue 9 Feb",
+        "time": "09:30 – 11:30 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/emea/smb/e/6a698/aws-ops-agent-workshop"
+      },
+      {
+        "date": "Tue 16 Feb",
+        "time": "04:00 – 06:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/apj/smb/e/39979/aws-ops-agent-workshop"
       }
     ],
     "topics": [
-      "devops-agent",
-      "aiops",
+      "cloudwatch",
+      "general"
+    ]
+  },
+  {
+    "theme": "CloudWatch Fundamentals & What's New",
+    "level": 200,
+    "format": "Technical talk",
+    "name": "Agentic Observability for Your Agents and Applications",
+    "description": "Amazon CloudWatch Omni is the next generation of CloudWatch, an AI-powered observability experience for AI agents and applications, built on open standards and delivered outside of the AWS Console.",
+    "date": "Wed 6 Jan",
+    "time": "04:30 – 05:30 UTC",
+    "location": "Online",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/1332c/introducing-amazon-cloudwatch-omni",
+    "additionalDates": [
+      {
+        "date": "Wed 13 Jan",
+        "time": "18:00 – 19:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/60d5e/introducing-amazon-cloudwatch-omni"
+      },
+      {
+        "date": "Wed 27 Jan",
+        "time": "15:00 – 16:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/537a1/introducing-amazon-cloudwatch-omni"
+      },
+      {
+        "date": "Mon 8 Feb",
+        "time": "09:30 – 10:30 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/emea/smb/e/1a1ad/introducing-amazon-cloudwatch-omni"
+      },
+      {
+        "date": "Tue 9 Feb",
+        "time": "03:30 – 04:30 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/apj/smb/e/a8946/introducing-amazon-cloudwatch-omni"
+      }
+    ],
+    "topics": [
+      "cloudwatch",
+      "general"
+    ]
+  },
+  {
+    "theme": "CloudWatch Fundamentals & What's New",
+    "level": 200,
+    "format": "Technical talk",
+    "name": "From Observability Assessment to Funded Outcomes with AWS Business Value Realization",
+    "description": "See how an Observability Optimization Assessment (OOA) leads into a funded AWS Business Value Realization engagement for CloudWatch migrations, and how to take part in both.",
+    "date": "Tue 19 Jan",
+    "time": "16:00 – 17:00 UTC",
+    "location": "Online",
+    "registerUrl": "https://aws-experience.com/amer/smb/e/1d5f6/from-observability-assessment-to-funded-outcomes-with-aws-business-value-realization",
+    "additionalDates": [],
+    "topics": [
+      "cloudwatch",
+      "general"
+    ]
+  },
+  {
+    "theme": "CloudWatch Fundamentals & What's New",
+    "level": 200,
+    "format": "Technical talk",
+    "name": "Inference Operations on AWS: Observe, Govern & Optimize Amazon Bedrock [APAC]",
+    "description": "See how Amazon CloudWatch Omni and AWS CloudTrail work together to observe, govern, and optimize Amazon Bedrock for your GenAI efforts.",
+    "date": "Wed 20 Jan",
+    "time": "00:00 – 01:00 UTC",
+    "location": "Online",
+    "registerUrl": "https://aws-experience.com/amer/smb/e/47104/inference-operations-on-aws-observe-govern--optimize-amazon-bedrock-apac",
+    "additionalDates": [],
+    "topics": [
+      "genai",
+      "ai-ml",
       "cloudwatch"
     ]
   },
   {
-    "theme": "DevOps Agent",
-    "level": 300,
+    "theme": "CloudWatch Fundamentals & What's New",
+    "level": 200,
     "format": "Technical talk",
-    "name": "AWS DevOps Agent + Database Insights: Detect, Diagnose, and Resolve Database Issues",
-    "description": "Join us for a 60-minute live session exploring how AWS DevOps Agent and CloudWatch Database Insights can work together to fundamentally shift your database operations from reactive incident response to proactive, automated management",
-    "date": "Tue 8 Dec",
-    "time": "09:00 – 10:00 UTC",
+    "name": "Inference Operations on AWS: Observe, Govern & Optimize Amazon Bedrock [NAMER / EMEA]",
+    "description": "See how Amazon CloudWatch Omni and AWS CloudTrail work together to observe, govern, and optimize Amazon Bedrock for your GenAI efforts.",
+    "date": "Thu 21 Jan",
+    "time": "16:00 – 17:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/emea/smb/e/11ef5/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues",
-    "additionalDates": [
-      {
-        "date": "Wed 9 Dec",
-        "time": "03:30 – 04:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/e/968ff/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
-      },
-      {
-        "date": "Wed 9 Dec",
-        "time": "16:00 – 17:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/37eb7/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
-      },
-      {
-        "date": "Wed 13 Jan",
-        "time": "09:00 – 10:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/emea/smb/e/80915/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
-      },
-      {
-        "date": "Thu 14 Jan",
-        "time": "16:00 – 17:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/b165d/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
-      }
-    ],
+    "registerUrl": "https://aws-experience.com/amer/smb/e/e1a02/inference-operations-on-aws-observe-govern--optimize-amazon-bedrock-namer--emea",
+    "additionalDates": [],
     "topics": [
-      "devops-agent",
-      "aiops",
-      "databases",
+      "genai",
+      "ai-ml",
       "cloudwatch"
     ]
   },
   {
     "theme": "Database Observability",
-    "level": 200,
+    "level": 300,
     "format": "Technical talk",
-    "name": "From Performance Insights to CloudWatch Database Insights: what you can do now",
-    "description": "Performance Insights has been replaced by Amazon CloudWatch Database Insights. One hour, one real application, one slow database: find it, understand it, and see what an agent can tell you about it.",
-    "date": "Tue 8 Dec",
-    "time": "15:00 – 16:00 UTC",
+    "name": "AWS Ops Agent + Database Insights: Detect, Diagnose, and Resolve Database Issues",
+    "description": "Join us for a 60-minute live session exploring how AWS Ops Agent and CloudWatch Database Insights can work together to fundamentally shift your database operations from reactive incident response to proactive, automated management",
+    "date": "Wed 13 Jan",
+    "time": "09:00 – 10:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/emea/smb/e/64d21/emea---performance-insights-is-gone-heres-what-you-got-instead",
-    "additionalDates": [],
+    "registerUrl": "https://aws-experience.com/emea/smb/e/80915/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues",
+    "additionalDates": [
+      {
+        "date": "Thu 14 Jan",
+        "time": "16:00 – 17:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/b165d/aws-devops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
+      },
+      {
+        "date": "Wed 10 Feb",
+        "time": "09:00 – 10:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/emea/smb/e/73307/aws-ops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
+      },
+      {
+        "date": "Thu 11 Feb",
+        "time": "16:00 – 17:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/93fce/aws-ops-agent--database-insights-detect-diagnose-and-resolve-database-issues"
+      }
+    ],
     "topics": [
       "databases",
       "cloudwatch"
@@ -356,28 +321,35 @@
     "theme": "Security Visibility",
     "level": 300,
     "format": "Hands-on workshop",
-    "name": "Simplified Security Visibility - CloudWatch Unified Data Store",
-    "description": "The AWS Events for Security Visibility and Analytics Activation Day provides hands-on experience working with AWS CloudTrail Management Events and Data Events in the Amazon CloudWatch unified data store.",
-    "date": "Tue 24 Nov",
-    "time": "03:30 – 05:30 UTC",
+    "name": "Turn Security Logs into Actionable Intelligence with Amazon CloudWatch",
+    "description": "Investigate AWS CloudTrail, Amazon S3 server access logs and Amazon VPC Flow Logs from one place with Amazon CloudWatch Omni. Ask questions in plain language, query with SQL, alert on the principal behind a spike, and work a realistic incident.",
+    "date": "Tue 12 Jan",
+    "time": "06:30 – 08:30 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/apj/smb/e/7a1b1/simplified-security-visibility---cloudwatch-unified-data-store",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/081a8/simplified-security-visibility---cloudwatch-unified-data-store",
     "additionalDates": [
       {
-        "date": "Wed 25 Nov",
-        "time": "08:00 – 10:00 UTC",
+        "date": "Tue 12 Jan",
+        "time": "14:00 – 16:00 UTC",
         "location": "Online",
-        "registerUrl": "https://aws-experience.com/emea/smb/e/b7549/simplified-security-visibility---cloudwatch-unified-data-store"
+        "registerUrl": "https://aws-experience.com/amer/smb/e/5b698/simplified-security-visibility---cloudwatch-unified-data-store"
       },
       {
         "date": "Wed 13 Jan",
         "time": "17:00 – 18:00 UTC",
         "location": "Online",
         "registerUrl": "https://aws-experience.com/amer/smb/e/912aa/simplified-security-visibility---cloudwatch-unified-data-store"
+      },
+      {
+        "date": "Wed 10 Feb",
+        "time": "17:00 – 19:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/46048/turn-security-logs-into-actionable-intelligence-with-amazon-cloudwatch"
       }
     ],
     "topics": [
       "security",
+      "logs",
       "cloudwatch"
     ]
   },
@@ -387,18 +359,11 @@
     "format": "Technical talk",
     "name": "OpenTelemetry native observability on AWS",
     "description": "500 Bits to Impact - The Life of a Single Observation",
-    "date": "Tue 24 Nov",
-    "time": "04:30 – 05:30 UTC",
+    "date": "Fri 15 Jan",
+    "time": "16:00 – 17:00 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/apj/smb/e/3c278/opentelemetry-native-observability-on-aws",
-    "additionalDates": [
-      {
-        "date": "Tue 15 Dec",
-        "time": "16:00 – 17:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/82237/500-bits-to-impact---the-life-of-a-single-observation"
-      }
-    ],
+    "registerUrl": "https://aws-experience.com/amer/smb/e/e6e66/opentelemetry-native-observability-on-aws",
+    "additionalDates": [],
     "topics": [
       "cloudwatch",
       "general"

@@ -1,6 +1,6 @@
 boto3==1.34.51
 opentelemetry-api==1.45.2
-opentelemetry-sdk==1.23.0
-opentelemetry-exporter-otlp-proto-grpc==1.23.0
-opentelemetry-semantic-conventions==0.44b0
+opentelemetry-sdk==1.45.2
+opentelemetry-exporter-otlp-proto-grpc==1.45.2
+opentelemetry-semantic-conventions==0.66b2
 requests==2.33.0

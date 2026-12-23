@@ -1,0 +1,1 @@
+(Array.isArray(globalThis.webpackChunkobservability_best_practices)?globalThis.webpackChunkobservability_best_practices:globalThis.webpackChunkobservability_best_practices=[]).push([[5741],{5741(){}}]);

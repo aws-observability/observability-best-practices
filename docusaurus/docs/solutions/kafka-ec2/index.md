@@ -159,8 +159,8 @@ sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
   -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json -s
 ```
 
-:::tip Alternative: OpenTelemetry JMX Receiver
-For new deployments, consider the [OpenTelemetry JMX receiver](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-metrics) as a replacement for the CloudWatch Agent JMX plugin. The OTel collector can export to CloudWatch via the [AWS CloudWatch EMF exporter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-open-telemetry.html), and supports richer attribute handling and metric transformation. This entry will be updated with OTel-based instructions in a future refresh.
+:::tip Alternative: OpenTelemetry JMX Scraper
+For new deployments, consider the [OpenTelemetry JMX Scraper](https://github.com/open-telemetry/opentelemetry-java-contrib/tree/main/jmx-scraper) as a replacement for the CloudWatch Agent JMX plugin. The OTel collector can export to CloudWatch via the [AWS CloudWatch EMF exporter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-open-telemetry.html), and supports richer attribute handling and metric transformation. This entry will be updated with OTel-based instructions in a future refresh.
 :::
 
 ## Validate

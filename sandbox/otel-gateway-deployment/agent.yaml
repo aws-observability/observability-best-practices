@@ -64,7 +64,9 @@ data:
         check_interval: 1s
         limit_mib: 400
         spike_limit_mib: 100
-      k8sattributes:
+      # Renamed from k8sattributes to k8s_attributes in v0.162.0 (snake_case convention).
+      # The old name still works but logs a deprecation warning; use the new name here.
+      k8s_attributes:
         auth_type: serviceAccount
         passthrough: false
         extract:
@@ -103,11 +105,16 @@ data:
       telemetry:
         metrics:
           level: normal
-          address: 0.0.0.0:8888
+          readers:
+            - pull:
+                exporter:
+                  prometheus:
+                    host: 0.0.0.0
+                    port: 8888
       pipelines:
         metrics:
           receivers: [otlp]
-          processors: [memory_limiter, k8sattributes, batch]
+          processors: [memory_limiter, k8s_attributes, batch]
           exporters: [otlp/gateway]
 ---
 apiVersion: apps/v1
@@ -127,7 +134,7 @@ spec:
       serviceAccountName: otel-agent
       containers:
         - name: otel-collector
-          image: otel/opentelemetry-collector-contrib:0.104.0
+          image: otel/opentelemetry-collector-contrib:0.162.0
           args: ["--config=/etc/otel/config.yaml"]
           ports:
             # hostPort exposes the agent on the node so apps can target their

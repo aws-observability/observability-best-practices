@@ -3,6 +3,11 @@
 # (13133/8888) stay open for kubelet probes and Prometheus scraping.
 # Enforcement requires the VPC CNI network policy controller (enabled on EKS Auto Mode).
 # Adjust the application namespace selector (sample-app) to your workload namespaces.
+#
+# If upgrading from a previous version of this file, delete and recreate the
+# otel-gateway-allow-otlp NetworkPolicy — the added podSelector is a spec change
+# that cannot be patched in place on some CNI versions:
+#   kubectl delete networkpolicy otel-gateway-allow-otlp -n otel-gateway
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -14,11 +19,16 @@ spec:
       app: otel-gateway
   policyTypes: [Ingress]
   ingress:
-    # OTLP only from the agent tier
+    # OTLP only from agent DaemonSet pods (namespace + pod selector for tightest isolation).
+    # If using the CloudWatch Observability add-on agents via otelConfigOverrides instead
+    # of a standalone DaemonSet, change the namespaceSelector to amazon-cloudwatch.
     - from:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: otel-agent
+          podSelector:
+            matchLabels:
+              app: otel-agent
       ports:
         - { port: 4317, protocol: TCP }
         - { port: 4318, protocol: TCP }

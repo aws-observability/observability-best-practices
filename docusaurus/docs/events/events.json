@@ -48,12 +48,59 @@
     "theme": "One Observability Workshop",
     "level": 300,
     "format": "Hands-on workshop",
+    "name": "Hands-On AWS Observability: Mastering Application Performance Monitoring (APM)",
+    "description": "This workshop is aimed at providing an hands-on experience for you on Application Performance Monitoring (APM) that AWS offers to setup monitoring and observability on your applications.",
+    "date": "Mon 4 Jan",
+    "time": "04:30 – 06:30 UTC",
+    "location": "Online",
+    "registerUrl": "https://aws-experience.com/apj/smb/e/ab495/hands-on-aws-observability-mastering-application-performance-monitoring-apm",
+    "additionalDates": [
+      {
+        "date": "Tue 5 Jan",
+        "time": "09:30 – 11:30 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/emea/smb/e/67f75/hands-on-aws-observability-mastering-application-performance-monitoring-apm"
+      }
+    ],
+    "topics": [
+      "apm",
+      "applications",
+      "cloudwatch"
+    ]
+  },
+  {
+    "theme": "One Observability Workshop",
+    "level": 300,
+    "format": "Hands-on workshop",
+    "name": "Hands-On AWS Observability: Mastering CloudWatch Logs",
+    "description": "This workshop is aimed at providing an hands-on experience for you on CloudWatch Logs variety of toolsets AWS offers to setup monitoring and observability on your applications.",
+    "date": "Wed 6 Jan",
+    "time": "04:30 – 06:30 UTC",
+    "location": "Online",
+    "registerUrl": "https://aws-experience.com/apj/smb/event/11b12210-e047-4489-bc0c-28d578b7e5ac",
+    "additionalDates": [
+      {
+        "date": "Wed 17 Feb",
+        "time": "17:00 – 19:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/amer/smb/e/0c06e/hands-on-aws-observability-mastering-cloudwatch-logs"
+      }
+    ],
+    "topics": [
+      "logs",
+      "cloudwatch"
+    ]
+  },
+  {
+    "theme": "One Observability Workshop",
+    "level": 300,
+    "format": "Hands-on workshop",
     "name": "Hands-On AWS Observability: Mastering CloudWatch Metrics, Alarms & Dashboards",
     "description": "Join us for an intensive, hands-on workshop where you'll gain advanced practical experience with Amazon CloudWatch Metrics, Alarms, and Dashboards.",
-    "date": "Tue 22 Dec",
-    "time": "20:00 – 22:00 UTC",
+    "date": "Thu 7 Jan",
+    "time": "09:30 – 11:30 UTC",
     "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/df765/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards",
+    "registerUrl": "https://aws-experience.com/emea/smb/e/04a26/hands-on-aws-observability-mastering-cloudwatch-metrics-alarms--dashboards",
     "additionalDates": [
       {
         "date": "Tue 12 Jan",
@@ -76,59 +123,6 @@
     ],
     "topics": [
       "metrics",
-      "cloudwatch"
-    ]
-  },
-  {
-    "theme": "One Observability Workshop",
-    "level": 200,
-    "format": "Hands-on workshop",
-    "name": "Hands-On AWS Observability: Mastering CloudWatch Logs",
-    "description": "One Observability Workshop - Logs",
-    "date": "Wed 23 Dec",
-    "time": "17:00 – 19:00 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/amer/smb/e/c5fef/hands-on-aws-observability-mastering-cloudwatch-logs",
-    "additionalDates": [
-      {
-        "date": "Wed 6 Jan",
-        "time": "04:30 – 06:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/apj/smb/event/11b12210-e047-4489-bc0c-28d578b7e5ac"
-      },
-      {
-        "date": "Wed 17 Feb",
-        "time": "17:00 – 19:00 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/amer/smb/e/0c06e/hands-on-aws-observability-mastering-cloudwatch-logs"
-      }
-    ],
-    "topics": [
-      "logs",
-      "cloudwatch"
-    ]
-  },
-  {
-    "theme": "One Observability Workshop",
-    "level": 300,
-    "format": "Hands-on workshop",
-    "name": "Hands-On AWS Observability: Mastering Application Performance Monitoring (APM)",
-    "description": "This workshop is aimed at providing an hands-on experience for you on Application Performance Monitoring (APM) that AWS offers to setup monitoring and observability on your applications.",
-    "date": "Mon 4 Jan",
-    "time": "04:30 – 06:30 UTC",
-    "location": "Online",
-    "registerUrl": "https://aws-experience.com/apj/smb/e/ab495/hands-on-aws-observability-mastering-application-performance-monitoring-apm",
-    "additionalDates": [
-      {
-        "date": "Tue 5 Jan",
-        "time": "09:30 – 11:30 UTC",
-        "location": "Online",
-        "registerUrl": "https://aws-experience.com/emea/smb/e/67f75/hands-on-aws-observability-mastering-application-performance-monitoring-apm"
-      }
-    ],
-    "topics": [
-      "apm",
-      "applications",
       "cloudwatch"
     ]
   },
@@ -207,6 +201,12 @@
         "time": "18:00 – 19:00 UTC",
         "location": "Online",
         "registerUrl": "https://aws-experience.com/amer/smb/e/60d5e/introducing-amazon-cloudwatch-omni"
+      },
+      {
+        "date": "Wed 20 Jan",
+        "time": "12:00 – 13:00 UTC",
+        "location": "Online",
+        "registerUrl": "https://aws-experience.com/emea/smb/e/91f4c/agentic-observability-for-your-agents-and-applications"
       },
       {
         "date": "Wed 27 Jan",

@@ -1,0 +1,27 @@
+# Dependabot: one grouped PR per month instead of one PR per dependency.
+# Only the docs site and the CI workflows are tracked. Sandbox samples and the
+# translated i18n copies are intentionally not listed (no version-update PRs).
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/docusaurus"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      docusaurus-monthly:
+        applies-to: version-updates
+        patterns: ["*"]
+      docusaurus-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      actions-monthly:
+        applies-to: version-updates
+        patterns: ["*"]
